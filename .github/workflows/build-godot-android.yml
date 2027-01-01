@@ -26,6 +26,19 @@ jobs:
           cp -a /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
           test -f "$HOME/.local/share/godot/export_templates/4.4.1.stable/android_source.zip"
 
+      - name: Install Android SDK platform and build tools
+        shell: bash
+        run: |
+          set -euxo pipefail
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME" -type f -name sdkmanager 2>/dev/null | head -n 1)"
+          fi
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-33" "build-tools;33.0.2"
+          test -d "$ANDROID_HOME/platforms/android-33"
+          test -d "$ANDROID_HOME/build-tools/33.0.2"
       - name: Configure Android signing and Java
         shell: bash
         run: |
@@ -55,7 +68,7 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p Build
-          godot --headless --path godot --export-debug "Android" ../Build/EgyptLifeSimulator.apk
+          godot --headless --verbose --path godot --export-debug "Android" ../Build/EgyptLifeSimulator.apk
           test -s Build/EgyptLifeSimulator.apk
 
       - name: Upload APK

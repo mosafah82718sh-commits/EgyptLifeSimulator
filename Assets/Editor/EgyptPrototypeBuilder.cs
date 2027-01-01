@@ -52,6 +52,8 @@ public static class EgyptPrototypeBuilder
 
         var manager = new GameObject("GameManager");
         manager.AddComponent<QualityBootstrap>();
+        var atmosphere = manager.AddComponent<EgyptWorldAtmosphere>();
+        atmosphere.sun = Object.FindObjectOfType<Light>();
 
         var canvasObject = new GameObject("HUD", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
         var canvas = canvasObject.GetComponent<Canvas>();

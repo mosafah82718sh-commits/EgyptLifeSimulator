@@ -22,14 +22,7 @@ public static class EgyptPrototypeBuilder
         ground.GetComponent<Renderer>().sharedMaterial = MakeMaterial(new Color(0.72f, 0.62f, 0.43f));
 
         CreateRoad(new Vector3(0f, 0.02f, 0f), new Vector3(10f, 0.1f, 120f));
-        for (int i = -2; i <= 2; i++)
-        {
-            var building = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            building.name = "Egyptian_Block_Building";
-            building.transform.position = new Vector3(i * 12f, 2.5f, 22f + (i % 2) * 18f);
-            building.transform.localScale = new Vector3(8f, 5f + Mathf.Abs(i) * 1.2f, 9f);
-            building.GetComponent<Renderer>().sharedMaterial = MakeMaterial(new Color(0.78f, 0.69f, 0.54f));
-        }
+        // Generate a more detailed Egyptian street blockout at runtime.
 
         GameObject car = GameObject.CreatePrimitive(PrimitiveType.Cube);
         car.name = "PlayerCar_Prototype";
@@ -52,6 +45,7 @@ public static class EgyptPrototypeBuilder
 
         var manager = new GameObject("GameManager");
         manager.AddComponent<QualityBootstrap>();
+        manager.AddComponent<EgyptStreetGenerator>();
         var atmosphere = manager.AddComponent<EgyptWorldAtmosphere>();
         atmosphere.sun = Object.FindObjectOfType<Light>();
 

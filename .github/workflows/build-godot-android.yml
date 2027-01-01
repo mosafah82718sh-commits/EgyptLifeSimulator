@@ -103,7 +103,6 @@ jobs:
           mkdir -p Build
           godot --headless --verbose --path godot --export-debug "Android" ../Build/EgyptLifeSimulator.apk
           test -s Build/EgyptLifeSimulator.apk
-          file Build/EgyptLifeSimulator.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

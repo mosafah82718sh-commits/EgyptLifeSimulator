@@ -8,12 +8,6 @@ public sealed class Wallet : MonoBehaviour
     private void Awake()
     {
         Balance = EgyptSaveSystem.Load().money;
-        if (Balance == 0 && startingBalance > 0 && !PlayerPrefs.HasKey("EgyptLife_SaveInitialized"))
-        {
-            Balance = startingBalance;
-            PlayerPrefs.SetInt("EgyptLife_SaveInitialized", 1);
-            EgyptSaveSystem.SetMoney(Balance);
-        }
     }
 
     public bool TrySpend(int amount)

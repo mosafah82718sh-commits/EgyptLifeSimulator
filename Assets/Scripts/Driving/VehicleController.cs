@@ -70,6 +70,6 @@ public sealed class VehicleController : MonoBehaviour
             body.MoveRotation(body.rotation * Quaternion.Euler(0f, yaw, 0f));
         }
 
-        body.linearDamping = handbrake ? handbrakeDrag : normalDrag;
+        body.drag = handbrake ? handbrakeDrag : normalDrag;
     }
 }

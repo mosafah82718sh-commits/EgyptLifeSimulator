@@ -66,8 +66,7 @@ public static class EgyptPrototypeBuilder
 
         CreateHoldButton(canvasObject.transform, "▲", new Vector2(0.88f, 0.78f), HoldDriveButton.InputKind.Forward, mobileInput);
         CreateHoldButton(canvasObject.transform, "▼", new Vector2(0.88f, 0.60f), HoldDriveButton.InputKind.Reverse, mobileInput);
-        CreateHoldButton(canvasObject.transform, "◀", new Vector2(0.10f, 0.68f), HoldDriveButton.InputKind.Left, mobileInput);
-        CreateHoldButton(canvasObject.transform, "▶", new Vector2(0.22f, 0.68f), HoldDriveButton.InputKind.Right, mobileInput);
+        CreateSteeringWheel(canvasObject.transform, mobileInput);
         CreateHoldButton(canvasObject.transform, "BRAKE", new Vector2(0.75f, 0.18f), HoldDriveButton.InputKind.Brake, mobileInput);
 
         CreateSteeringModeButton(canvasObject.transform, "أزرار", new Vector2(0.12f, 0.48f), 0, mobileInput);
@@ -123,6 +122,32 @@ public static class EgyptPrototypeBuilder
         return text;
     }
 
+
+
+    private static void CreateSteeringWheel(Transform parent, MobileInput input)
+    {
+        var wheel = new GameObject("Touch_Steering_Wheel", typeof(RectTransform), typeof(Image), typeof(SteeringWheelControl));
+        wheel.transform.SetParent(parent, false);
+        var rect = wheel.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = new Vector2(0.15f, 0.25f);
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = new Vector2(230f, 230f);
+        var image = wheel.GetComponent<Image>();
+        image.sprite = Resources.GetBuiltinResource<Sprite>("UI/Skin/UISprite.psd");
+        image.type = Image.Type.Simple;
+        image.color = new Color(0.025f, 0.035f, 0.045f, 0.88f);
+
+        var hub = new GameObject("Wheel_Hub", typeof(RectTransform), typeof(Image));
+        hub.transform.SetParent(wheel.transform, false);
+        var hubRect = hub.GetComponent<RectTransform>();
+        hubRect.anchorMin = hubRect.anchorMax = new Vector2(0.5f, 0.5f);
+        hubRect.anchoredPosition = Vector2.zero;
+        hubRect.sizeDelta = new Vector2(72f, 72f);
+        hub.GetComponent<Image>().sprite = image.sprite;
+        hub.GetComponent<Image>().color = new Color(0.75f, 0.34f, 0.08f, 1f);
+        var control = wheel.GetComponent<SteeringWheelControl>();
+        control.Bind(input, rect);
+    }
 
     private static void CreateSteeringModeButton(Transform parent, string label, Vector2 anchor, int mode, MobileInput input)
     {

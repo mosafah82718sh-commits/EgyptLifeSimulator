@@ -70,6 +70,10 @@ public static class EgyptPrototypeBuilder
         CreateHoldButton(canvasObject.transform, "▶", new Vector2(0.22f, 0.68f), HoldDriveButton.InputKind.Right, mobileInput);
         CreateHoldButton(canvasObject.transform, "BRAKE", new Vector2(0.75f, 0.18f), HoldDriveButton.InputKind.Brake, mobileInput);
 
+        CreateSteeringModeButton(canvasObject.transform, "أزرار", new Vector2(0.12f, 0.48f), 0, mobileInput);
+        CreateSteeringModeButton(canvasObject.transform, "تحريك الهاتف", new Vector2(0.28f, 0.48f), 1, mobileInput);
+        CreateSteeringModeButton(canvasObject.transform, "معايرة الميل", new Vector2(0.12f, 0.38f), 2, mobileInput);
+
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, "Assets/Scenes/Prototype_Egypt.unity");
         Debug.Log("Egypt prototype scene created at Assets/Scenes/Prototype_Egypt.unity");
@@ -117,6 +121,23 @@ public static class EgyptPrototypeBuilder
         text.color = Color.white;
         text.alignment = TextAnchor.MiddleCenter;
         return text;
+    }
+
+
+    private static void CreateSteeringModeButton(Transform parent, string label, Vector2 anchor, int mode, MobileInput input)
+    {
+        var go = new GameObject("SteeringMode_" + mode, typeof(RectTransform), typeof(Image), typeof(Button));
+        go.transform.SetParent(parent, false);
+        var rect = go.GetComponent<RectTransform>();
+        rect.anchorMin = rect.anchorMax = anchor;
+        rect.anchoredPosition = Vector2.zero;
+        rect.sizeDelta = new Vector2(190, 58);
+        go.GetComponent<Image>().color = new Color(0.05f, 0.12f, 0.18f, 0.82f);
+        var button = go.GetComponent<Button>();
+        if (mode == 2) button.onClick.AddListener(input.RecalibrateTilt);
+        else button.onClick.AddListener(() => input.SetSteeringMode(mode));
+        var text = CreateText(go.transform, "Label", label, new Vector2(0.5f, 0.5f), new Vector2(180, 52), 18);
+        text.raycastTarget = false;
     }
 
     private static void CreateHoldButton(Transform parent, string label, Vector2 anchor, HoldDriveButton.InputKind kind, MobileInput input)

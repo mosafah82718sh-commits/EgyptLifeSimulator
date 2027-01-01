@@ -11,8 +11,8 @@ var steering := 0.0
 var speed := 0.0
 
 func _physics_process(delta: float) -> void:
-    var target_speed := max_speed if throttle >= 0.0 else -reverse_acceleration
-    speed = move_toward(speed, throttle * target_speed, acceleration * delta)
+    var target_speed := max_speed * throttle if throttle >= 0.0 else reverse_acceleration * throttle
+    speed = move_toward(speed, target_speed, acceleration * delta)
     if absf(throttle) < 0.01:
         speed = move_toward(speed, 0.0, drag * delta)
     var steer_factor := clampf(absf(speed) / 7.0, 0.0, 1.0)

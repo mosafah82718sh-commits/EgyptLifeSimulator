@@ -1,0 +1,33 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Build Egypt Life Simulator APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          targetPlatform: Android
+          buildMethod: EgyptBuildAutomation.BuildAndroid
+          allowDirtyBuild: true
+          customParameters: -quit
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EgyptLifeSimulator-Android-APK
+          path: Build/EgyptLifeSimulator.apk
+          if-no-files-found: error
+          retention-days: 14

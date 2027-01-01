@@ -21,7 +21,7 @@ jobs:
         run: |
           set -euxo pipefail
           mkdir -p "$HOME/.local/share/godot/export_templates/4.4.1.stable"
-          wget -q https://downloads.tuxfamily.org/godotengine/4.4.1/Godot_v4.4.1-stable_export_templates.tpz -O /tmp/godot-templates.tpz
+          curl --fail --location --retry 5 --retry-all-errors --connect-timeout 30 --max-time 600 https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz --output /tmp/godot-templates.tpz
           unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
           cp -a /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
           test -f "$HOME/.local/share/godot/export_templates/4.4.1.stable/android_source.zip"

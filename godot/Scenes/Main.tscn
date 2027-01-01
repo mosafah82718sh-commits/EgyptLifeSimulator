@@ -30,6 +30,7 @@ shadow_enabled = true
 position = Vector3(0, -0.65, 0)
 
 [node name="RoadMesh" type="MeshInstance3D" parent="Road"]
+visible = false
 mesh = SubResource("RoadMeshResource")
 
 [node name="RoadCollision" type="CollisionShape3D" parent="Road"]
@@ -46,8 +47,8 @@ mesh = SubResource("CarMesh")
 shape = SubResource("CarShape")
 
 [node name="Camera" type="Camera3D" parent="Car"]
-position = Vector3(0, 5.5, 9.0)
-rotation = Vector3(-0.42, 0, 0)
+position = Vector3(0, 4.2, 7.2)
+rotation = Vector3(-0.34, 0, 0)
 current = true
 
 [node name="HUD" type="CanvasLayer" parent="."]

@@ -14,7 +14,7 @@ jobs:
       image: barichello/godot-ci:4.4.1
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install Godot Android export templates
         shell: bash
@@ -39,7 +39,16 @@ jobs:
           cp -a /tmp/android-cmdline-tools/cmdline-tools/. "$SDK_ROOT/cmdline-tools/latest/"
           SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
           test -x "$SDKMANAGER"
+          # sdkmanager closes stdin after accepting licenses; yes may then exit with SIGPIPE (141).
+          # Check sdkmanager's exit code rather than the yes process's exit code.
+          set +e
           yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses
+          license_status=${PIPESTATUS[1]}
+          set -e
+          if [ "$license_status" -ne 0 ]; then
+            echo "sdkmanager --licenses failed with exit code $license_status"
+            exit "$license_status"
+          fi
           "$SDKMANAGER" --sdk_root="$SDK_ROOT" "platform-tools" "platforms;android-33" "platforms;android-35" "build-tools;33.0.2" "build-tools;35.0.0"
           {
             echo "ANDROID_HOME=$SDK_ROOT"

@@ -9,6 +9,13 @@ public class EgyptLoadingScreen : MonoBehaviour
     [SerializeField] private Text progressLabel;
     [SerializeField] private Text tipLabel;
 
+    public void SetReferences(Slider bar, Text label, Text tip)
+    {
+        progressBar = bar;
+        progressLabel = label;
+        tipLabel = tip;
+    }
+
     private readonly string[] tips =
     {
         "استكشف الشوارع والأحياء المصرية بهدوء.",

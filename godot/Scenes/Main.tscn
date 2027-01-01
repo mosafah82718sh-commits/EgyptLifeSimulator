@@ -10,6 +10,12 @@ size = Vector3(2.0, 0.8, 4.0)
 [sub_resource type="BoxShape3D" id="CarShape"]
 size = Vector3(2.0, 1.0, 4.0)
 
+[sub_resource type="BoxMesh" id="RoadMeshResource"]
+size = Vector3(24, 0.3, 500)
+
+[sub_resource type="BoxShape3D" id="RoadShapeResource"]
+size = Vector3(24, 0.3, 500)
+
 [node name="EgyptLife" type="Node3D"]
 script = ExtResource("1")
 
@@ -24,12 +30,10 @@ shadow_enabled = true
 position = Vector3(0, -0.65, 0)
 
 [node name="RoadMesh" type="MeshInstance3D" parent="Road"]
-mesh = BoxMesh.new()
-mesh.size = Vector3(24, 0.3, 500)
+mesh = SubResource("RoadMeshResource")
 
 [node name="RoadCollision" type="CollisionShape3D" parent="Road"]
-shape = BoxShape3D.new()
-shape.size = Vector3(24, 0.3, 500)
+shape = SubResource("RoadShapeResource")
 
 [node name="Car" type="CharacterBody3D" parent="."]
 position = Vector3(0, 0.2, 0)

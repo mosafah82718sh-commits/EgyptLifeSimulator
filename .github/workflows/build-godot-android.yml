@@ -53,9 +53,11 @@ jobs:
           {
             echo "ANDROID_HOME=$SDK_ROOT"
             echo "ANDROID_SDK_ROOT=$SDK_ROOT"
+          } >> "$GITHUB_ENV"
+          {
             echo "$SDK_ROOT/platform-tools"
             echo "$SDK_ROOT/cmdline-tools/latest/bin"
-          } >> "$GITHUB_ENV"
+          } >> "$GITHUB_PATH"
           export ANDROID_HOME="$SDK_ROOT"
           export ANDROID_SDK_ROOT="$SDK_ROOT"
           test -s "$SDK_ROOT/platforms/android-35/android.jar"

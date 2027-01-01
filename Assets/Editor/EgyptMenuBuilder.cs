@@ -29,16 +29,19 @@ public static class EgyptMenuBuilder
     private static void CreateMenu()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        SetupCamera(new Color(0.055f, 0.09f, 0.12f));
+        SetupCamera(new Color(0.035f, 0.045f, 0.055f));
         var flow = new GameObject("EgyptSceneFlow").AddComponent<EgyptSceneFlow>();
         var canvas = CreateCanvas("MainMenuCanvas");
-        Panel(canvas.transform, "Backdrop", new Color(0.025f, 0.055f, 0.075f, 0.96f), Vector2.zero, new Vector2(1920,1080), new Vector2(0.5f,0.5f), new Vector2(0.5f,0.5f));
-        Text(canvas.transform, "Eyebrow", "محاكاة الحياة المصرية", 27, new Color(0.83f,0.72f,0.52f), new Vector2(0.5f,0.79f), new Vector2(800,60));
-        Text(canvas.transform, "GameTitle", "EGYPT LIFE", 88, Color.white, new Vector2(0.5f,0.68f), new Vector2(1000,130));
-        Text(canvas.transform, "Subtitle", "عالمك المصري المفتوح", 32, new Color(0.85f,0.88f,0.88f), new Vector2(0.5f,0.57f), new Vector2(800,65));
-        Button(canvas.transform, "StartButton", "ابدأ لعبة جديدة", new Vector2(0.5f,0.40f), new Vector2(470,86), new Color(0.67f,0.43f,0.19f), flow.StartNewGame);
-        Button(canvas.transform, "ContinueButton", "متابعة", new Vector2(0.5f,0.29f), new Vector2(470,76), new Color(0.13f,0.23f,0.27f), flow.ContinueGame);
-        Button(canvas.transform, "SettingsButton", "الإعدادات", new Vector2(0.5f,0.19f), new Vector2(470,70), new Color(0.13f,0.23f,0.27f), flow.OpenSettings);
+        Panel(canvas.transform, "CinematicShade", new Color(0.018f, 0.025f, 0.032f, 0.90f), Vector2.zero, new Vector2(1920,1080), new Vector2(0.5f,0.5f), new Vector2(0.5f,0.5f));
+        Panel(canvas.transform, "MenuRail", new Color(0.025f, 0.032f, 0.040f, 0.94f), new Vector2(-560,0), new Vector2(800,1080), new Vector2(0.5f,0.5f), new Vector2(0.5f,0.5f));
+        Text(canvas.transform, "WorldTag", "EGYPT  •  OPEN WORLD", 18, new Color(0.95f,0.58f,0.22f), new Vector2(0.78f,0.86f), new Vector2(500,45));
+        Text(canvas.transform, "WorldPreview", "القاهرة  |  الإسكندرية  |  الصعيد", 25, new Color(0.83f,0.85f,0.87f), new Vector2(0.78f,0.80f), new Vector2(700,55));
+        Text(canvas.transform, "Eyebrow", "محاكاة عالم مفتوح", 23, new Color(0.95f,0.58f,0.22f), new Vector2(0.24f,0.78f), new Vector2(560,55));
+        Text(canvas.transform, "GameTitle", "EGYPT LIFE", 76, Color.white, new Vector2(0.24f,0.68f), new Vector2(620,120));
+        Text(canvas.transform, "Subtitle", "اصنع حياتك. قد سيارتك. اكتشف مصر.", 25, new Color(0.76f,0.79f,0.82f), new Vector2(0.24f,0.58f), new Vector2(620,60));
+        Button(canvas.transform, "StartButton", "ابدأ لعبة جديدة", new Vector2(0.24f,0.42f), new Vector2(520,78), new Color(0.88f,0.38f,0.12f), flow.StartNewGame);
+        Button(canvas.transform, "ContinueButton", "متابعة", new Vector2(0.24f,0.31f), new Vector2(520,68), new Color(0.10f,0.13f,0.16f), flow.ContinueGame);
+        Button(canvas.transform, "SettingsButton", "الإعدادات", new Vector2(0.24f,0.21f), new Vector2(520,64), new Color(0.10f,0.13f,0.16f), flow.OpenSettings);
         var settings = Panel(canvas.transform, "SettingsPanel", new Color(0.035f,0.075f,0.09f,0.98f), new Vector2(0.5f,0.5f), new Vector2(680,430), new Vector2(0.5f,0.5f), new Vector2(0.5f,0.5f));
         Text(settings.transform, "SettingsTitle", "الإعدادات", 42, Color.white, new Vector2(0.5f,0.82f), new Vector2(500,70));
         Text(settings.transform, "QualityHint", "جودة الرسومات من إعدادات الجهاز حالياً", 24, Color.white, new Vector2(0.5f,0.57f), new Vector2(580,60));
@@ -51,11 +54,12 @@ public static class EgyptMenuBuilder
     private static void CreateLoading()
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        SetupCamera(new Color(0.045f,0.07f,0.085f));
+        SetupCamera(new Color(0.025f,0.035f,0.045f));
         var canvas = CreateCanvas("LoadingCanvas");
-        Panel(canvas.transform, "Backdrop", new Color(0.025f,0.055f,0.075f,1f), Vector2.zero, new Vector2(1920,1080), new Vector2(0.5f,0.5f), new Vector2(0.5f,0.5f));
+        Panel(canvas.transform, "Backdrop", new Color(0.025f,0.035f,0.045f,1f), Vector2.zero, new Vector2(1920,1080), new Vector2(0.5f,0.5f), new Vector2(0.5f,0.5f));
+        Text(canvas.transform, "LoadingBrand", "EGYPT LIFE  /  OPEN WORLD", 20, new Color(0.95f,0.48f,0.18f), new Vector2(0.5f,0.70f), new Vector2(800,45));
         Text(canvas.transform, "LoadingTitle", "جاري تجهيز عالم مصر", 58, Color.white, new Vector2(0.5f,0.60f), new Vector2(1000,100));
-        Text(canvas.transform, "LoadingTip", "استعد لاستكشاف عالمك المصري", 27, new Color(0.83f,0.75f,0.62f), new Vector2(0.5f,0.42f), new Vector2(1100,70)).name = "TipText";
+        Text(canvas.transform, "LoadingTip", "استعد لاستكشاف عالمك المصري", 27, new Color(0.75f,0.78f,0.82f), new Vector2(0.5f,0.42f), new Vector2(1100,70)).name = "TipText";
         var sliderGO = new GameObject("ProgressBar", typeof(RectTransform), typeof(Slider), typeof(Image));
         sliderGO.transform.SetParent(canvas.transform, false);
         var rect = sliderGO.GetComponent<RectTransform>();

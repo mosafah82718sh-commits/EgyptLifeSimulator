@@ -39,6 +39,17 @@ jobs:
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           test -d "$ANDROID_HOME/platforms/android-35"
           test -d "$ANDROID_HOME/build-tools/35.0.0"
+      - name: Verify Android SDK packages
+        shell: bash
+        run: |
+          set -euxo pipefail
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls -la "$ANDROID_HOME/platforms"
+          ls -la "$ANDROID_HOME/build-tools"
+          ls -la "$ANDROID_HOME/build-tools/33.0.2"
+          ls -la "$ANDROID_HOME/build-tools/35.0.0"
+          ls -la "$ANDROID_HOME/platforms/android-33"
+          ls -la "$ANDROID_HOME/platforms/android-35"
       - name: Configure Android signing and Java
         shell: bash
         run: |
